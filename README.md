@@ -107,7 +107,7 @@ Password:
 
 ## 📊 Output
 
-The application predicts the estimated flight ticket price based on the selected flight details.
+The application predicts the estimated flight ticket price based on the selected flight details
 
 ---
 
@@ -116,3 +116,8 @@ The application predicts the estimated flight ticket price based on the selected
 **Gauravi Mohite**
 
 B.Sc. Information Technology Student
+---
+
+## 📌 Note
+
+The trained model file (`flight_price_model.pkl`) is not included in this repository because its size exceeds GitHub's upload limit (25 MB for web uploads). The application works correctly with the model available in the local project environment.
