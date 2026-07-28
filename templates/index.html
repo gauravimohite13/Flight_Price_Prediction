@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✈ Flight Price Prediction</h1>
+
+<form action="/predict" method="POST">
+
+<label>Airline</label>
+<select name="airline">
+    <option>Air India</option>
+    <option>GO_FIRST</option>
+    <option>Indigo</option>
+    <option>SpiceJet</option>
+    <option>Vistara</option>
+</select>
+
+<label>Source City</label>
+<select name="source_city">
+    <option>Delhi</option>
+    <option>Mumbai</option>
+    <option>Bangalore</option>
+    <option>Chennai</option>
+    <option>Hyderabad</option>
+    <option>Kolkata</option>
+</select>
+
+<label>Destination City</label>
+<select name="destination_city">
+    <option>Delhi</option>
+    <option>Mumbai</option>
+    <option>Bangalore</option>
+    <option>Chennai</option>
+    <option>Hyderabad</option>
+    <option>Kolkata</option>
+</select>
+
+<label>Departure Time</label>
+<select name="departure_time">
+    <option>Morning</option>
+    <option>Early_Morning</option>
+    <option>Afternoon</option>
+    <option>Evening</option>
+    <option>Night</option>
+    <option>Late_Night</option>
+</select>
+
+<label>Arrival Time</label>
+<select name="arrival_time">
+    <option>Morning</option>
+    <option>Early_Morning</option>
+    <option>Afternoon</option>
+    <option>Evening</option>
+    <option>Night</option>
+    <option>Late_Night</option>
+</select>
+
+<label>Stops</label>
+<select name="stops">
+    <option value="zero">Zero</option>
+    <option value="one">One</option>
+    <option value="two_or_more">Two or More</option>
+</select>
+
+<label>Class</label>
+<select name="class">
+    <option>Economy</option>
+    <option>Business</option>
+</select>
+
+<label>Duration (Hours)</label>
+<input type="number" step="0.1" name="duration">
+
+<label>Duration (Minutes)</label>
+<input type="number" name="duration_minutes">
+
+<label>Days Left</label>
+<input type="number" name="days_left">
+
+<br><br>
+
+<button type="submit">Predict Price</button>
+
+ {% if prediction %}
+    <h2>Predicted Flight Price: ₹ {{ prediction }}</h2>
+    <br><br>
+
+    <a href="/logout">
+        <button type="button">Logout</button>
+    </a>
+    {% endif %}
+
+</form>
+
+</div>
+
+</body>
+</html>
